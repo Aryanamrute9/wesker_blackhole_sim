@@ -1,0 +1,16 @@
+# Unreal Engine Temp and Build Files
+Binaries/
+Build/
+DerivedDataCache/
+Intermediate/
+Saved/
+.vs/
+.idea/
+*.sln
+*.suo
+*.user
+*.userprefs
+*.db
+*.opendb
+.vsconfig
+*.slnx
