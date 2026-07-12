@@ -36,6 +36,7 @@ Nothing about the resulting image is hand-drawn. The photon ring, the warped ima
 - Background stars are not gravitationally redshifted.
 - The dust layer is stylized volumetric scattering for visual depth, not a modeled accretion-flow density field.
 - Spin is a tunable artistic parameter rather than a fixed, precisely-measured value, for the honest reason explained above.
+- **Hawking Radiation visualization:** Physically, Sgr A*'s Hawking temperature is an undetectable $1.5 \times 10^{-14}$ K. The shader renders a mathematically exaggerated, faint violet/blue quantum fringe localized at the event horizon edge to visually represent this quantum horizon effect.
 
 ## Interactive controls
 
