@@ -689,10 +689,10 @@ for(int si=0;si<4;si++)
     }
 
     // Hawking Radiation: quantum boundary glow at the event horizon boundary (rmin near r_h)
-    // Exaggerated for cinematic visualization of virtual particle escape.
+    // Exaggerated and widened for clear visualization in the Unreal viewport.
     float hawking_dist = abs(rmin - r_h);
-    float hawking_glow = exp(-hawking_dist * 12.0);
-    out_col += float3(0.4, 0.18, 0.9) * hawking_glow * 0.35;
+    float hawking_glow = exp(-hawking_dist * 3.0); // wider profile
+    out_col += float3(0.25, 0.45, 1.0) * hawking_glow * 1.5; // much brighter electric blue
 
     float polar_fade=1.0;
     out_col*=polar_fade;
