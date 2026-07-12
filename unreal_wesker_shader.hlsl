@@ -1,10 +1,6 @@
 // =============================================================================
-// GARGANTUA v9 — Kerr Black Hole for Unreal Engine 5.8
-// Target: Interstellar Gargantua look
-//   - Thin brilliant disk, warm orange→white-hot gradient
-//   - Cartesian FBM (no ring grooves)
-//   - Gated Dust (default off) + Analytic Volumetric Glow (independent of PP volume)
-//   - Enhanced relativistic Doppler shift logic
+// WESKER — Sagittarius A* Simulation for Unreal Engine 5.8
+// Based on ray-tracing the Kerr metric at 27,000 light-years.
 // =============================================================================
 
 struct State { float r, th, ph, pr, pth; };
@@ -633,8 +629,17 @@ for(int si=0;si<4;si++)
         else if(yn.th>PI_VAL){yn.th=2.0*PI_VAL-yn.th;yn.ph+=PI_VAL;yn.pth=-yn.pth;}
         yn.ph=fmod(yn.ph,2.0*PI_VAL);
         if(yn.ph<0.0)yn.ph+=2.0*PI_VAL;
-        rmin=min(rmin,yn.r);
-        min_sin_th=min(min_sin_th,abs(sin(yn.th)));
+       if (abs(sin(yn.th)) < 0.01)
+{
+    float3 edir = G.escape_dir(yn, E, L, spin);
+    float3 sk = G.sky_color(edir, rmin);
+    float gf = sqrt(max(0.02, 1.0 - r_h / max(rmin, r_h + 0.01)));
+    sk *= float3(gf, gf*sqrt(gf), gf*gf);
+    float fade = smoothstep(0.0, 0.01, abs(sin(yn.th)));
+    out_col = sk * fade;
+    done = 3;
+    break;
+}
 
         // Polar singularity check removed to prevent circular blackouts
 
