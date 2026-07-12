@@ -629,7 +629,6 @@ for(int si=0;si<4;si++)
         else if(yn.th>PI_VAL){yn.th=2.0*PI_VAL-yn.th;yn.ph+=PI_VAL;yn.pth=-yn.pth;}
         yn.ph=fmod(yn.ph,2.0*PI_VAL);
         if(yn.ph<0.0)yn.ph+=2.0*PI_VAL;
-        if (yn.r >= r_h) rmin = min(rmin, yn.r);
         if (abs(sin(yn.th)) < 0.01)
 {
     float3 edir = G.escape_dir(yn, E, L, spin);
@@ -686,7 +685,10 @@ for(int si=0;si<4;si++)
 
     if(done==2)
     {
-        out_col = float3(0.0, 0.0, 0.0);
+        // Hawking Radiation: physically-motivated quantum glow localized right at the horizon threshold.
+        // Exaggerated for visual display (physically, Sgr A*'s Hawking temp is ~1.5e-14 K, completely invisible).
+        float hr_fade = saturate(exp(-(y.r - r_h) * 15.0));
+        out_col = float3(0.4, 0.15, 0.7) * hr_fade * 0.12;
     }
 
     float polar_fade=1.0;
@@ -696,14 +698,6 @@ for(int si=0;si<4;si++)
     
     // Composite dust and analytic volumetric glow in front of the final background structure/sky
     out_col = out_col * dust_trans + dust_accum + glow_accum;
-
-    // Hawking Radiation: quantum boundary glow at the event horizon boundary (rmin near r_h)
-    // Exaggerated and widened for clear visualization in the Unreal viewport.
-    // Placed after dust compositing so it is not absorbed by the dense accretion dust.
-    float hawking_dist = abs(rmin - r_h);
-    float hawking_glow = exp(-hawking_dist * 2.5); // wider profile
-    float edge_factor = (done == 2) ? smoothstep(12.0, 50.0, float(step)) : 1.0;
-    out_col += float3(0.15, 0.45, 1.0) * hawking_glow * 22.0 * edge_factor; // intense HDR scale glow
 
     final_color+=out_col;
     total_steps+=float(step);
