@@ -629,7 +629,8 @@ for(int si=0;si<4;si++)
         else if(yn.th>PI_VAL){yn.th=2.0*PI_VAL-yn.th;yn.ph+=PI_VAL;yn.pth=-yn.pth;}
         yn.ph=fmod(yn.ph,2.0*PI_VAL);
         if(yn.ph<0.0)yn.ph+=2.0*PI_VAL;
-       if (abs(sin(yn.th)) < 0.01)
+        if (yn.r >= r_h) rmin = min(rmin, yn.r);
+        if (abs(sin(yn.th)) < 0.01)
 {
     float3 edir = G.escape_dir(yn, E, L, spin);
     float3 sk = G.sky_color(edir, rmin);
@@ -701,7 +702,8 @@ for(int si=0;si<4;si++)
     // Placed after dust compositing so it is not absorbed by the dense accretion dust.
     float hawking_dist = abs(rmin - r_h);
     float hawking_glow = exp(-hawking_dist * 2.5); // wider profile
-    out_col += float3(0.15, 0.45, 1.0) * hawking_glow * 22.0; // intense HDR scale glow
+    float edge_factor = (done == 2) ? smoothstep(12.0, 50.0, float(step)) : 1.0;
+    out_col += float3(0.15, 0.45, 1.0) * hawking_glow * 22.0 * edge_factor; // intense HDR scale glow
 
     final_color+=out_col;
     total_steps+=float(step);
