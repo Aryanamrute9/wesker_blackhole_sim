@@ -685,11 +685,14 @@ for(int si=0;si<4;si++)
 
     if(done==2)
     {
-        // Hawking Radiation: physically-motivated quantum glow localized right at the horizon threshold.
-        // Exaggerated for visual display (physically, Sgr A*'s Hawking temp is ~1.5e-14 K, completely invisible).
-        float hr_fade = saturate(exp(-(y.r - r_h) * 15.0));
-        out_col = float3(0.4, 0.15, 0.7) * hr_fade * 0.12;
+        out_col = float3(0.0, 0.0, 0.0);
     }
+
+    // Hawking Radiation: quantum boundary glow at the event horizon boundary (rmin near r_h)
+    // Exaggerated for cinematic visualization of virtual particle escape.
+    float hawking_dist = abs(rmin - r_h);
+    float hawking_glow = exp(-hawking_dist * 12.0);
+    out_col += float3(0.4, 0.18, 0.9) * hawking_glow * 0.35;
 
     float polar_fade=1.0;
     out_col*=polar_fade;
