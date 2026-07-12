@@ -688,12 +688,6 @@ for(int si=0;si<4;si++)
         out_col = float3(0.0, 0.0, 0.0);
     }
 
-    // Hawking Radiation: quantum boundary glow at the event horizon boundary (rmin near r_h)
-    // Exaggerated and widened for clear visualization in the Unreal viewport.
-    float hawking_dist = abs(rmin - r_h);
-    float hawking_glow = exp(-hawking_dist * 3.0); // wider profile
-    out_col += float3(0.25, 0.45, 1.0) * hawking_glow * 1.5; // much brighter electric blue
-
     float polar_fade=1.0;
     out_col*=polar_fade;
     dust_accum*=polar_fade;
@@ -701,6 +695,13 @@ for(int si=0;si<4;si++)
     
     // Composite dust and analytic volumetric glow in front of the final background structure/sky
     out_col = out_col * dust_trans + dust_accum + glow_accum;
+
+    // Hawking Radiation: quantum boundary glow at the event horizon boundary (rmin near r_h)
+    // Exaggerated and widened for clear visualization in the Unreal viewport.
+    // Placed after dust compositing so it is not absorbed by the dense accretion dust.
+    float hawking_dist = abs(rmin - r_h);
+    float hawking_glow = exp(-hawking_dist * 3.0); // wider profile
+    out_col += float3(0.25, 0.45, 1.0) * hawking_glow * 1.5; // much brighter electric blue
 
     final_color+=out_col;
     total_steps+=float(step);
